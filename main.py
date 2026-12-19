@@ -2,7 +2,9 @@ import os
 from math import gcd, isqrt, prod
 
 # Primes below 1000, grouped so each group's product fits in 62 bits.
-# One gcd against a group product tests every prime in the group at once.
+# One gcd against a group product tests every prime in the group at once:
+# gcd(n, product) > 1 only when some prime in the group divides n, so a
+# single gcd skips whole groups for hard primes and semiprimes.
 _GROUPS = []
 _primes = []
 _sieve = bytearray(b"\x01") * 1000
@@ -24,7 +26,8 @@ if _group:
 _PRIMORIAL = prod(_primes)
 del _sieve, _i, _p, _prod, _group
 
-# Deterministic Miller-Rabin bases for every n < 2^64.
+# Deterministic Miller-Rabin bases for every n < 2^64 (known 7-base set,
+# exact on this range, so no probabilistic error reaches Pollard-Brent).
 _BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
